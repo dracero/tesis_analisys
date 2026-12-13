@@ -1,21 +1,42 @@
 {
   "name": "tesis-analisys",
-  "version": "1.0.0",
-  "description": "Analista de Tesis Full-Stack con LangGraph, Crawl4AI, Búsqueda Académica y Gemini",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Analista de Tesis Full-Stack 100% Astro SSR + Vercel con búsqueda académica/web y Gemini con rotación de API keys",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
-    "dev:backend": "uv run uvicorn server:app --host 0.0.0.0 --port 8000 --reload",
-    "dev:frontend": "npm --prefix frontend run dev",
-    "dev": "concurrently -k -n \"BACKEND,FRONTEND\" -c \"cyan,magenta\" \"uv run uvicorn server:app --host 0.0.0.0 --port 8000 --reload\" \"npm --prefix frontend run dev\"",
-    "build": "npm --prefix frontend run build",
-    "start": "uv run uvicorn server:app --host 0.0.0.0 --port 8000",
+    "dev": "astro dev",
+    "dev:crawler": "uv run uvicorn app:app --app-dir services/crawler --host 127.0.0.1 --port 8001 --reload",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "harness:capture": "uv run python scripts/harness2_offline.py capture",
     "harness:offline": "uv run python scripts/harness2_offline.py optimize",
     "harness:optimize": "uv run python scripts/optimize_harness.py",
     "harness:rollback": "uv run python scripts/optimize_harness.py --rollback",
     "harness:verify-ref": "uv run python harness/scripts/verify_single_ref.py"
   },
+  "dependencies": {
+    "@astrojs/vercel": "^12.0.1",
+    "@google/genai": "^1.0.0",
+    "@mozilla/readability": "^0.6.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "astro": "^7.4.13",
+    "linkedom": "^0.18.0",
+    "p-limit": "^6.2.0",
+    "pdfjs-dist": "^4.10.38",
+    "tailwindcss": "^4.1.0",
+    "zod": "^4.0.0"
+  },
   "devDependencies": {
-    "concurrently": "^9.1.2"
+    "@astrojs/check": "^0.9.4",
+    "@types/node": "^22.10.0",
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.0"
   }
 }
-

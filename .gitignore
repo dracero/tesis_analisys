@@ -42,6 +42,8 @@ node_modules/
 frontend/node_modules/
 frontend/.astro/
 frontend/dist/
+.astro/
+.vercel/
 dist/
 .npm
 npm-debug.log*
